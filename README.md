@@ -1,4 +1,4 @@
-# 🐠 ai-projects-masaustu-akvaryum: Akvaryum
+# 🐠 Akvaryum
 
 Görev çubuğunun üstünde duran küçük bir piksel akvaryum. Balıklar bilgisayarınla birlikte yaşar: **bilgisayar ısındıkça su bulanır, disk doldukça yosun artar.**
 
