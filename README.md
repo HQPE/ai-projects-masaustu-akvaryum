@@ -1,49 +1,51 @@
-# 🐠 Akvaryum
+# 🐠 Aquarium (Akvaryum)
 
-Görev çubuğunun üstünde duran küçük bir piksel akvaryum. Balıklar bilgisayarınla birlikte yaşar: **bilgisayar ısındıkça su bulanır, disk doldukça yosun artar.**
+A small pixel aquarium that sits on top of your taskbar. The fish live with your computer: **the water gets cloudy as the computer heats up, and algae grows as the disk fills up.**
 
-Kurulum gerektirmez: Windows'ta hazır gelen PowerShell ve .NET ile çalışır. [Saksı](https://github.com/HQPE/ai-projects-masaustu-bitki) ve [Simit](https://github.com/HQPE/ai-projects-masaustu-kedi)'in kardeşi.
+No installation needed: it runs with the PowerShell and .NET that come with Windows. A sibling of [Saksı](https://github.com/HQPE/ai-projects-masaustu-bitki) (plant) and [Simit](https://github.com/HQPE/ai-projects-masaustu-kedi) (cat).
 
-![Temiz, yosunlu, bulanık ve Loki'nin ziyareti](docs/akvaryum.png)
+> The menus are in Turkish. This page gives the English meaning.
 
-## ⚡ Kullanım
+![Clean, with algae, cloudy, and a visit from Loki](docs/akvaryum.png)
 
-**`Akvaryum.vbs`** dosyasına çift tıkla. Akvaryum sağ altta, görev çubuğunun üstünde belirir.
+## ⚡ How to use
 
-- **Yem ver:** suya tıkla, balıklar toplanır.
-- **Taşı:** sürükleyip bırak; görev çubuğuna yaklaşınca yapışır.
-- **Menü:** akvaryuma ya da sağ alttaki balık simgesine sağ tıkla. Kapatmak için **Çıkış**.
+Double-click **`Akvaryum.vbs`**. The aquarium appears at the bottom right, on top of the taskbar.
 
-> `Akvaryum.bat` de aynı işi yapar ama bir an konsol penceresi açar.
+- **Feed:** click the water and the fish come together.
+- **Move:** drag and drop; it snaps when it gets close to the taskbar.
+- **Menu:** right-click the aquarium or the fish icon at the bottom right. To close it, choose **Çıkış** (Exit).
 
-## 🌊 Su ve yosun neye göre değişir?
+> `Akvaryum.bat` does the same thing, but opens a console window for a moment.
 
-| | Temiz | En kötü hali |
+## 🌊 What changes the water and the algae?
+
+| | Clean | Worst |
 |---|---|---|
-| **Su** | 60 °C altı ve düşük işlemci yükü | 85 °C ya da sürekli %95 yük |
-| **Yosun** | Windows diskinin yarısı boş | Disk %97 dolu |
+| **Water** | Below 60 °C and low processor load | 85 °C, or 95% load all the time |
+| **Algae** | Half of the Windows disk is free | The disk is 97% full |
 
-- **Sıcaklık:** NVIDIA ekran kartından (`nvidia-smi`) ve Windows'un ısı sensöründen okunur. Birçok bilgisayar Windows'a gerçek sıcaklığı bildirmez; bu yüzden **işlemci yükü** de hesaba katılır. İkisinden hangisi kötüyse su ona uyar.
-- Dizüstü pildeyken ekran kartı sorgulanmaz, boşuna pil harcanmaz.
-- Su bulanınca balıklar yavaşlar ve yüzeye yaklaşır. Kimse ölmez.
-- Yosunu temizlemenin yolu diskte yer açmaktır; menüdeki seçenek Windows'un depolama ayarlarını açar. Neyin yer kapladığını görmek için: [Disk Haritası](https://github.com/HQPE/ai-projects-disk-map).
+- **Temperature:** It is read from the NVIDIA graphics card (`nvidia-smi`) and the Windows heat sensor. Many computers don't tell Windows the real temperature, so **processor load** also counts. The water follows the worse of the two.
+- On a laptop running on battery, the graphics card is not checked, to save power.
+- In cloudy water the fish slow down and swim near the surface. Nobody dies.
+- To clean the algae, free some disk space; the option in the menu opens the Windows storage settings. To see what takes up space: [Disk Map](https://github.com/HQPE/ai-projects-disk-map).
 
 ## 🐾 Loki
 
-Arada bir gri bir pati suya dalar ve balıklar kaçışır. Beklemek istemezsen menüden **Loki'yi çağır**.
+Now and then a gray paw dips into the water and the fish swim away. If you don't want to wait, choose **Loki'yi çağır** (Call Loki) in the menu.
 
-## ⚙️ Menü
+## ⚙️ Menu
 
-Genişlik (bütün görev çubuğu dahil), boyut, balık sayısı, her zaman üstte, tıklamalar içinden geçsin, Windows açılınca başlat, konumu sıfırla. **Suyu bulandır** seçeneği bulanık hali 15 saniye gösterir.
+Width (you can use the whole taskbar), size, number of fish, always on top, clicks go through, start with Windows, reset position. **Suyu bulandır** (Make the water cloudy) shows the cloudy look for 15 seconds.
 
-Tam ekran oyun veya film açılınca akvaryum gizlenir. Ayarlar `%APPDATA%\AkvaryumMasaustu\ayarlar.txt` dosyasında saklanır, hatalar `akvaryum-hata.log` dosyasına yazılır. İnternete hiçbir şey gönderilmez.
+The aquarium hides when a full-screen game or movie opens. Settings are saved in `%APPDATA%\AkvaryumMasaustu\ayarlar.txt`, errors go to `akvaryum-hata.log`. Nothing is sent to the internet.
 
-## 🧠 Nasıl çalışır?
+## 🧠 How does it work?
 
-- `Akvaryum.cs`, Windows'ta hazır gelen C# derleyicisiyle `akvaryum.ps1` tarafından açılışta derlenir.
-- Pencere yarı saydamdır ve odak çalmaz.
-- Bütün çizimler dosya kullanmadan kodla üretilir.
+- `akvaryum.ps1` builds `Akvaryum.cs` at start with the C# compiler that comes with Windows.
+- The window is half transparent and doesn't take focus.
+- All drawings are made with code, without image files.
 
-## Lisans
+## License
 
 MIT
